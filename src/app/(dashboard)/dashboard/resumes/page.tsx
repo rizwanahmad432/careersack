@@ -1,10 +1,17 @@
-"use client";
-
 import { PageTransition } from '@/features/dashboard/components/page-transition';
 import { EmptyState } from '@/features/dashboard/components/empty-state';
 import { ResumeIllustration } from '@/features/dashboard/components/illustrations';
+import { listResumesAction } from "@/features/resumes/actions";
+import { CreateResumeCTA } from "@/features/resumes/components/create-resume-cta";
 
-export default function ResumesPage() {
+export default async function ResumesPage() {
+  const { resumes, error } = await listResumesAction();
+  
+  if (error) {
+    console.error("[ResumesPage] listResumesAction error:", error);
+  }
+  console.log("[ResumesPage] listResumesAction returned:", resumes?.length ?? 0, "resumes");
+
   return (
     <PageTransition>
       <div className="p-6 lg:p-8 max-w-6xl mx-auto">
@@ -25,10 +32,7 @@ export default function ResumesPage() {
           <EmptyState
             title="No resumes yet"
             description="Create your first tailored resume to start applying for jobs with confidence."
-            actionLabel="Create Resume"
-            onAction={() => {
-              console.log("Create Resume clicked");
-            }}
+            action={<CreateResumeCTA />}
             illustration={<ResumeIllustration />}
           />
         </div>
