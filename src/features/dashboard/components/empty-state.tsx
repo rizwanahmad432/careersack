@@ -11,6 +11,7 @@ interface EmptyStateProps {
   description: string;
   actionLabel?: string;
   onAction?: () => void;
+  action?: React.ReactNode;
   illustration: React.ReactNode;
   className?: string;
 }
@@ -20,6 +21,7 @@ export function EmptyState({
   description,
   actionLabel,
   onAction,
+  action,
   illustration,
   className,
 }: EmptyStateProps) {
@@ -52,7 +54,15 @@ export function EmptyState({
         {description}
       </motion.p>
       
-      {actionLabel && onAction && (
+      {action ? (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+        >
+          {action}
+        </motion.div>
+      ) : actionLabel && onAction ? (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -63,7 +73,7 @@ export function EmptyState({
             {actionLabel}
           </Button>
         </motion.div>
-      )}
+      ) : null}
     </div>
   );
 }
